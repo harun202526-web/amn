@@ -1,0 +1,2005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ful TV - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e5193a;
+            --primary-hover: #c01430;
+            --primary-glow: rgba(229, 25, 58, 0.35);
+            --bg-color: #080c14;
+            --bg-2: #0d1220;
+            --surface: rgba(18, 26, 44, 0.85);
+            --surface-border: rgba(255, 255, 255, 0.07);
+            --text-main: #f0f4ff;
+            --text-muted: #6b7a99;
+            --input-bg: rgba(8, 12, 20, 0.9);
+            --accent-blue: #1e90ff;
+            --accent-gold: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Exo 2', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            background-image:
+                radial-gradient(ellipse at 10% 0%, rgba(229, 25, 58, 0.12) 0%, transparent 55%),
+                radial-gradient(ellipse at 90% 100%, rgba(30, 144, 255, 0.07) 0%, transparent 55%);
+            min-height: 100vh;
+            padding: 1.5rem 2rem 2rem;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* ======= HEADER ======= */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(229, 25, 58, 0.15);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-icon {
+            width: 46px;
+            height: 46px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: clamp(1.6rem, 4vw, 2.4rem);
+            font-weight: 700;
+            letter-spacing: 1px;
+            background: linear-gradient(90deg, #ffffff 0%, var(--primary) 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtitle {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+
+        /* ======= GLASS PANEL ======= */
+        .glass-panel {
+            background: var(--surface);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
+            padding: 1.75rem;
+            margin-bottom: 1.75rem;
+            box-shadow: 0 8px 40px -10px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255,255,255,0.04);
+        }
+
+        .panel-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .panel-title::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 16px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+
+        /* ======= ACTIONS BAR ======= */
+        .actions-bar {
+            display: flex;
+            gap: 0.75rem;
+            margin-bottom: 1.75rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.4rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-family: 'Exo 2', sans-serif;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 16px var(--primary-glow);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--primary-glow);
+        }
+
+        .btn:active { transform: translateY(0); }
+
+        .btn.secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: none;
+            color: white;
+        }
+
+        .btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn.danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            box-shadow: none;
+        }
+
+        .btn.danger:hover {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: rgba(239, 68, 68, 0.45);
+        }
+
+        /* ======= SPORT CATEGORY TABS ======= */
+        .sports-tabs-wrapper {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .sports-tabs-scroll {
+            display: flex;
+            gap: 0.4rem;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            scrollbar-width: none;
+        }
+
+        .sports-tabs-scroll::-webkit-scrollbar { display: none; }
+
+        .sports-tab {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.65rem 1.1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.22s ease;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.03);
+            min-width: 72px;
+            flex-shrink: 0;
+        }
+
+        .sports-tab:hover {
+            background: rgba(229, 25, 58, 0.1);
+            border-color: rgba(229, 25, 58, 0.3);
+        }
+
+        .sports-tab.active {
+            background: rgba(229, 25, 58, 0.15);
+            border-color: var(--primary);
+            box-shadow: 0 0 16px rgba(229, 25, 58, 0.2);
+        }
+
+        .tab-icon {
+            font-size: 1.4rem;
+            line-height: 1;
+        }
+
+        .tab-label {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            transition: color 0.22s;
+        }
+
+        .sports-tab.active .tab-label {
+            color: var(--primary);
+        }
+
+        .tab-count {
+            background: rgba(255,255,255,0.08);
+            border-radius: 50px;
+            padding: 0.1rem 0.45rem;
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 22px;
+            text-align: center;
+        }
+
+        .sports-tab.active .tab-count {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* ======= MATCH GRID ======= */
+        .match-list {
+            display: grid;
+            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        }
+
+        /* ======= MATCH CARD ======= */
+        .match-card {
+            background: rgba(13, 18, 32, 0.9);
+            border: 1px solid var(--surface-border);
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.28s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .match-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(229, 25, 58, 0.4);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(229, 25, 58, 0.1);
+        }
+
+        .match-card-top {
+            padding: 1.2rem 1.2rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .match-category-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            background: rgba(229, 25, 58, 0.15);
+            color: var(--primary);
+            border: 1px solid rgba(229, 25, 58, 0.3);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+        }
+
+        .match-status {
+            font-size: 0.68rem;
+            padding: 0.28rem 0.75rem;
+            border-radius: 6px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            letter-spacing: 0.5px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .status-live {
+            background: rgba(239, 68, 68, 0.18);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .status-live::before {
+            content: '';
+            width: 7px;
+            height: 7px;
+            background: #ef4444;
+            border-radius: 50%;
+            display: inline-block;
+            animation: blink 1.2s infinite;
+            box-shadow: 0 0 8px #ef4444;
+        }
+
+        .status-scheduled {
+            background: rgba(30, 144, 255, 0.12);
+            color: #7db8f7;
+            border: 1px solid rgba(30, 144, 255, 0.25);
+        }
+
+        .status-ended {
+            background: rgba(100, 116, 139, 0.12);
+            color: #94a3b8;
+            border: 1px solid rgba(100, 116, 139, 0.2);
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.4; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        /* Teams section */
+        .match-teams-section {
+            padding: 1rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .team-side {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .team-side.away {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .team-flag {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            object-fit: contain;
+            background: rgba(255,255,255,0.06);
+            padding: 3px;
+            border: 1px solid rgba(255,255,255,0.1);
+            flex-shrink: 0;
+        }
+
+        .team-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        .vs-badge {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.05);
+            padding: 0.3rem 0.55rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255,255,255,0.08);
+            flex-shrink: 0;
+        }
+
+        .match-event-name {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            padding: 0 1.2rem 0.3rem;
+        }
+
+        /* Countdown */
+        .match-countdown-bar {
+            margin: 0 1.2rem 1rem;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 10px;
+            padding: 0.65rem 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .countdown-label {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .countdown-timer {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+            letter-spacing: 1px;
+        }
+
+        .countdown-timer.live-timer { color: var(--primary); }
+        .countdown-timer.ended-timer { color: var(--text-muted); }
+
+        .signals-badge {
+            font-size: 0.68rem;
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.3px;
+        }
+
+        /* Card actions */
+        .match-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding: 0 1.2rem 1.2rem;
+            margin-top: auto;
+        }
+
+        .match-card-actions .btn {
+            flex: 1;
+            justify-content: center;
+            padding: 0.6rem;
+            font-size: 0.85rem;
+        }
+
+        /* Hot badge */
+        .hot-badge {
+            position: absolute;
+            top: -1px;
+            right: 12px;
+            background: linear-gradient(135deg, #f59e0b, #ef4444);
+            color: white;
+            font-size: 0.6rem;
+            font-weight: 800;
+            padding: 0.2rem 0.6rem;
+            border-radius: 0 0 8px 8px;
+            letter-spacing: 1px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        /* ======= NOTICE PANEL ======= */
+        .notice-grid {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            align-items: flex-end;
+        }
+
+        /* ======= MODAL ======= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 12, 20, 0.97);
+            display: flex;
+            flex-direction: column;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: transparent;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 100vh;
+            padding: 5rem 2rem 3rem;
+            position: relative;
+            transform: translateY(30px) scale(0.98);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+        }
+
+        .close-modal-btn {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            width: 48px;
+            height: 48px;
+            background: rgba(229, 25, 58, 0.1);
+            border: 1px solid rgba(229, 25, 58, 0.3);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 2100;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(12px);
+        }
+
+        .close-modal-btn:hover {
+            background: var(--primary);
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .full { grid-column: 1 / -1; }
+
+        label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        input, select {
+            background: var(--input-bg);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            outline: none;
+            font-family: 'Exo 2', sans-serif;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(229, 25, 58, 0.15);
+        }
+
+        .team-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 1.5rem;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .section-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin: 2rem 0 1rem;
+            color: var(--primary);
+            border-bottom: 1px solid rgba(229, 25, 58, 0.15);
+            padding-bottom: 0.6rem;
+        }
+
+        .channel-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .remove-channel {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ef4444;
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            line-height: 1;
+        }
+
+        /* ======= TOAST ======= */
+        /* ======= PLAYLIST MANAGER MODAL ======= */
+        .playlist-manager-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 12, 20, 0.97);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        .playlist-manager-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .playlist-manager-box {
+            background: var(--bg-2);
+            border: 1px solid var(--surface-border);
+            border-radius: 18px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            transform: translateY(20px) scale(0.97);
+            transition: all 0.35s cubic-bezier(0.16,1,0.3,1);
+        }
+        .playlist-manager-overlay.active .playlist-manager-box {
+            transform: translateY(0) scale(1);
+        }
+        .pm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .pm-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: white;
+        }
+        .pm-playlist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            margin-bottom: 0.6rem;
+            transition: border-color 0.2s;
+        }
+        .pm-playlist-item:hover {
+            border-color: rgba(229,25,58,0.3);
+        }
+        .pm-playlist-icon {
+            font-size: 1.4rem;
+            background: rgba(229,25,58,0.1);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            flex-shrink: 0;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 1px;
+        }
+        .pm-playlist-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .pm-playlist-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 2px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pm-playlist-url {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .pm-playlist-actions {
+            display: flex;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+        .pm-btn-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 7px;
+            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(255,255,255,0.04);
+            color: var(--text-muted);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .pm-btn-icon:hover { background: rgba(255,255,255,0.1); color: white; }
+        .pm-btn-icon.del:hover { background: rgba(239,68,68,0.15); color: #fca5a5; border-color: rgba(239,68,68,0.3); }
+        .pm-add-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            background: rgba(229,25,58,0.04);
+            border: 1px solid rgba(229,25,58,0.15);
+            border-radius: 12px;
+            padding: 1.25rem;
+            margin-top: 1rem;
+        }
+        .pm-add-form-title {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--primary);
+            margin-bottom: 0.25rem;
+        }
+        .pm-add-form-row {
+            display: flex;
+            gap: 0.6rem;
+        }
+        .pm-empty {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-family: 'Rajdhani', sans-serif;
+            letter-spacing: 0.5px;
+            transform: translateY(150px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            z-index: 9999;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.35);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* ======= M3U MODAL ======= */
+        .m3u-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(8, 12, 20, 0.97);
+            backdrop-filter: blur(20px);
+            z-index: 3000;
+            display: none;
+            flex-direction: column;
+            padding: 2rem;
+        }
+
+        .m3u-modal.active { display: flex; }
+
+        .m3u-content {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .m3u-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .m3u-search-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .m3u-list {
+            flex: 1;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+            padding-right: 10px;
+        }
+
+        .m3u-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .m3u-item:hover {
+            background: rgba(229, 25, 58, 0.08);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .m3u-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            padding: 5px;
+        }
+
+        .m3u-item-info { flex: 1; overflow: hidden; }
+
+        .m3u-item-name {
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: white;
+        }
+
+        .m3u-item-group {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .m3u-item-url {
+            font-size: 0.65rem;
+            color: var(--primary);
+            margin-top: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            opacity: 0.6;
+        }
+
+        .m3u-loader {
+            display: none;
+            text-align: center;
+            padding: 2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .m3u-loader.active { display: block; }
+
+        /* Empty state */
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body { padding: 1rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .modal { padding: 4rem 1.25rem 2rem; }
+            .notice-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Divider line below tabs */
+        .tabs-underline {
+            height: 1px;
+            background: rgba(255,255,255,0.06);
+            margin-top: 0.75rem;
+            margin-bottom: 1.25rem;
+        }
+
+        /* Match count chip */
+        #match-count {
+            color: var(--primary);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Section heading */
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.25rem;
+        }
+
+        .section-heading h2 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .section-heading h2::before {
+            content: '';
+            display: inline-block;
+            width: 3px;
+            height: 18px;
+            background: var(--primary);
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- HEADER -->
+        <header>
+            <div class="logo-area">
+                <div class="logo-icon">📺</div>
+                <div>
+                    <h1>Ful TV Admin Panel</h1>
+                    <div class="header-subtitle">Cloudflare Worker API Manager</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ACTIONS BAR -->
+        <div class="actions-bar">
+            <button class="btn" onclick="openModal()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path>
+                </svg>
+                Create New Match
+            </button>
+            <button class="btn secondary" onclick="saveToApi()">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                </svg>
+                Save & Publish API
+            </button>
+            <button class="btn secondary" onclick="openPlaylistManager()" title="Manage M3U Playlists">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 10h16M4 14h10M4 18h10"></path>
+                </svg>
+                Manage Playlists
+            </button>
+            <div style="flex:1; min-width:220px; position:relative; margin-left: auto;">
+                <input type="text" id="match-search" placeholder="🔍  Search match..." style="width:100%;" onkeyup="filterMatches()">
+            </div>
+        </div>
+
+        <!-- NOTICE PANEL -->
+        <div class="glass-panel">
+            <div class="panel-title">Global Notice & Quick Actions</div>
+            <div class="notice-grid">
+                <div class="form-group">
+                    <label>Marquee Notice</label>
+                    <input type="text" id="global-notice" placeholder="Enter marquee notice for users..." style="width: 100%;">
+                </div>
+                <div class="form-group">
+                    <label>&nbsp;</label>
+                    <button type="button" class="btn" onclick="saveToApi()">Save & Publish All Changes</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MATCHES PANEL -->
+        <div class="glass-panel">
+            <!-- Section heading -->
+            <div class="section-heading">
+                <h2>Active Matches (<span id="match-count">0</span>)</h2>
+            </div>
+
+            <!-- Category Tabs -->
+            <div class="sports-tabs-wrapper">
+                <div class="sports-tabs-scroll" id="sports-tabs">
+                    <!-- Tabs generated by JS -->
+                </div>
+                <div class="tabs-underline"></div>
+            </div>
+
+            <!-- Match Grid -->
+            <div class="match-list" id="match-list"></div>
+        </div>
+    </div>
+
+    <!-- MODAL FORM -->
+    <div class="modal-overlay" id="modal">
+        <button type="button" class="close-modal-btn" onclick="closeModal()">×</button>
+        <div class="modal">
+            <h2 style="margin-bottom: 2rem; font-size: 2.2rem; font-weight: 800; font-family: 'Rajdhani', sans-serif; color: white; letter-spacing: 1px;">
+                <span id="modal-title-text">Create Match</span>
+            </h2>
+
+            <form id="match-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Category</label>
+                        <select id="m_cat" onchange="toggleCustomCat()">
+                            <option value="Cricket">Cricket</option>
+                            <option value="Football">Football</option>
+                            <option value="Basketball">Basketball</option>
+                            <option value="Baseball">Baseball</option>
+                            <option value="Tennis">Tennis</option>
+                            <option value="Hockey">Hockey</option>
+                            <option value="MMA">MMA</option>
+                            <option value="Boxing">Boxing</option>
+                            <option value="AM.Football">AM.Football</option>
+                            <option value="NBA">NBA</option>
+                            <option value="NHL">NHL</option>
+                            <option value="CUSTOM">Other (Custom...)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="custom-cat-group" style="display: none;">
+                        <label>Custom Category Name</label>
+                        <input type="text" id="m_cat_custom" placeholder="Enter sport name">
+                    </div>
+                    <div class="form-group">
+                        <label>Status</label>
+                        <select id="m_isHot">
+                            <option value="0">Normal</option>
+                            <option value="1">🔥 Hot</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tournament Name</label>
+                        <input type="text" id="m_eventName" required placeholder="League Name">
+                    </div>
+                    <div class="form-group">
+                        <label>Tournament Logo URL</label>
+                        <input type="url" id="m_eventLogo" placeholder="https://logo-url.png">
+                    </div>
+
+                    <div class="section-title full">Teams</div>
+
+                    <div class="team-box" style="border-top: 3px solid var(--primary);">
+                        <label>Team A (Home)</label>
+                        <input type="text" id="m_teamA" required placeholder="Name">
+                        <input type="url" id="m_teamAFlag" required placeholder="Flag URL" oninput="updatePreview('A')">
+                        <img id="imgA" style="width:40px;height:40px;object-fit:contain;margin-top:5px;display:none;">
+                    </div>
+
+                    <div class="team-box" style="border-top: 3px solid #ef4444;">
+                        <label>Team B (Away)</label>
+                        <input type="text" id="m_teamB" required placeholder="Name">
+                        <input type="url" id="m_teamBFlag" required placeholder="Flag URL" oninput="updatePreview('B')">
+                        <img id="imgB" style="width:40px;height:40px;object-fit:contain;margin-top:5px;display:none;">
+                    </div>
+
+                    <div class="section-title full">Schedule</div>
+                    <div class="form-group">
+                        <label>Start Time (BST)</label>
+                        <input type="datetime-local" id="m_startTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label>End Time (BST)</label>
+                        <input type="datetime-local" id="m_endTime" required>
+                    </div>
+                </div>
+
+                <div class="section-title">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        Channels
+                        <div style="display:flex; gap:0.5rem;">
+                            <button type="button" class="btn secondary" style="padding:0.5rem 1rem; background:rgba(229,25,58,0.08); border-color:rgba(229,25,58,0.25);" onclick="openM3UModal()">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="margin-right:3px">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                                </svg>
+                                Import from M3U
+                            </button>
+                            <button type="button" class="btn secondary" style="padding:0.5rem 1rem;" onclick="addChannelField()">+ Add Manually</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="channels-container"></div>
+
+                <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:2rem;">
+                    <button type="button" class="btn secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn">Save Locally</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- M3U IMPORT MODAL -->
+    <div class="m3u-modal" id="m3u-modal">
+        <div class="m3u-content">
+            <div class="m3u-header">
+                <h2 id="m3u-modal-title" style="font-family:'Rajdhani',sans-serif; letter-spacing:1px;">Select M3U Playlist</h2>
+                <div style="display:flex; gap:0.5rem;">
+                    <button type="button" id="m3u-back-btn" class="btn secondary" onclick="backToPlaylists()" style="display:none;">← Back</button>
+                    <button type="button" class="btn secondary" onclick="closeM3UModal()">Close</button>
+                </div>
+            </div>
+
+            <div class="m3u-search-container" id="m3u-search-container" style="display:none;">
+                <input type="text" id="m3u-search-input" placeholder="Search by channel name or group..."
+                    style="width:100%; font-size:1.05rem; padding:1rem 1.5rem;" onkeyup="filterM3U()">
+            </div>
+
+            <div id="m3u-loader" class="m3u-loader">Fetching playlist...</div>
+            <div id="m3u-list" class="m3u-list"></div>
+        </div>
+    </div>
+
+    <!-- PLAYLIST MANAGER MODAL -->
+    <div class="playlist-manager-overlay" id="playlist-manager-overlay">
+        <div class="playlist-manager-box">
+            <div class="pm-header">
+                <div class="pm-title">📋 Manage Playlists</div>
+                <button type="button" class="btn secondary" style="padding:0.5rem 1rem;" onclick="closePlaylistManager()">✕ Close</button>
+            </div>
+
+
+
+            <div id="pm-playlist-list"></div>
+            <div class="pm-add-form" id="pm-add-form" style="display:none;">
+                <div class="pm-add-form-title" id="pm-form-label">➕ Add New Playlist</div>
+                <div class="form-group">
+                    <label>Playlist Name</label>
+                    <input type="text" id="pm-input-name" placeholder="e.g. Sports HD, Movies, etc.">
+                </div>
+                <div class="form-group">
+                    <label>M3U / JSON URL</label>
+                    <input type="url" id="pm-input-url" placeholder="https://example.com/playlist.m3u or playlist.json">
+                </div>
+                <div style="display:flex; gap:0.6rem; justify-content:flex-end; margin-top:0.25rem;">
+                    <button type="button" class="btn secondary" style="padding:0.55rem 1rem;" onclick="cancelPmEdit()">Cancel</button>
+                    <button type="button" class="btn" style="padding:0.55rem 1.2rem;" onclick="savePmPlaylist()">💾 Save Playlist</button>
+                </div>
+            </div>
+
+            <div style="margin-top:1rem; display:flex; gap:0.5rem; justify-content:flex-end;">
+                <button type="button" class="btn" style="padding:0.55rem 1.2rem;" onclick="showPmAddForm()">➕ Add New Playlist</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><span id="toast-msg">Saved!</span></div>
+
+    <script>
+        const API_URL = "https://jillu.t-fultv00.workers.dev";
+        const SECRET_KEY = "HZ-API-KEY-2026-SECURE";
+
+        let matches = [];
+        let editingId = null;
+        let m3uChannels = [];
+        let defaultM3uUrl = "https://raw.githubusercontent.com/ammcabit/c/refs/heads/main/c.json";
+        let activeTab = 'All';
+        let countdownIntervals = {};
+
+        // ===== PLAYLIST MANAGER =====
+        let pmEditingId = null;
+
+        function getPlaylists() {
+            try {
+                const saved = localStorage.getItem("fultv_playlists");
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                }
+            } catch(e) {}
+            // প্রথমবার: default playlist বানিয়ে save করো
+            const defaults = [{ id: "default", name: "Default Playlist", url: defaultM3uUrl }];
+            localStorage.setItem("fultv_playlists", JSON.stringify(defaults));
+            return defaults;
+        }
+
+        function savePlaylists(list) {
+            localStorage.setItem("fultv_playlists", JSON.stringify(list));
+        }
+
+        function openPlaylistManager() {
+            pmEditingId = null;
+            document.getElementById("pm-add-form").style.display = "none";
+            renderPmList();
+            document.getElementById("playlist-manager-overlay").classList.add("active");
+        }
+
+        function closePlaylistManager() {
+            document.getElementById("playlist-manager-overlay").classList.remove("active");
+        }
+
+        function renderPmList() {
+            const list = getPlaylists();
+            const el = document.getElementById("pm-playlist-list");
+            if (list.length === 0) {
+                el.innerHTML = `<div class="pm-empty">No playlists added yet.</div>`;
+                return;
+            }
+            el.innerHTML = list.map((p, i) => `
+                <div class="pm-playlist-item">
+                    <div class="pm-playlist-icon">M3U</div>
+                    <div class="pm-playlist-info">
+                        <div class="pm-playlist-name">${p.name}</div>
+                        <div class="pm-playlist-url" title="${p.url}">${p.url.length > 60 ? p.url.substring(0,60)+"..." : p.url}</div>
+                    </div>
+                    <div class="pm-playlist-actions">
+                        <button class="pm-btn-icon" title="Edit" onclick="editPmPlaylist(${i})">✏️</button>
+                        <button class="pm-btn-icon del" title="Delete" onclick="deletePmPlaylist(${i})"${p.id==="default" ? " disabled style=\"opacity:0.3;cursor:not-allowed;\"" : ""}>🗑️</button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function showPmAddForm() {
+            pmEditingId = null;
+            document.getElementById("pm-form-label").innerText = "➕ Add New Playlist";
+            document.getElementById("pm-input-name").value = "";
+            document.getElementById("pm-input-url").value = "";
+            document.getElementById("pm-add-form").style.display = "flex";
+            document.getElementById("pm-add-form").style.flexDirection = "column";
+            document.getElementById("pm-input-name").focus();
+        }
+
+        function editPmPlaylist(index) {
+            const list = getPlaylists();
+            const p = list[index];
+            pmEditingId = index;
+            document.getElementById("pm-form-label").innerText = "✏️ Edit Playlist";
+            document.getElementById("pm-input-name").value = p.name;
+            document.getElementById("pm-input-url").value = p.url;
+            document.getElementById("pm-add-form").style.display = "flex";
+            document.getElementById("pm-add-form").style.flexDirection = "column";
+            document.getElementById("pm-input-name").focus();
+        }
+
+        function cancelPmEdit() {
+            pmEditingId = null;
+            document.getElementById("pm-add-form").style.display = "none";
+            document.getElementById("pm-input-name").value = "";
+            document.getElementById("pm-input-url").value = "";
+        }
+
+        function savePmPlaylist() {
+            const name = document.getElementById("pm-input-name").value.trim();
+            const url = document.getElementById("pm-input-url").value.trim();
+            if (!name || !url) { showToast("⚠️ Name and URL are required!"); return; }
+            const list = getPlaylists();
+            if (pmEditingId !== null) {
+                list[pmEditingId].name = name;
+                list[pmEditingId].url = url;
+                showToast("✅ Playlist updated!");
+            } else {
+                list.push({ id: "pl_" + Date.now(), name, url });
+                showToast("✅ Playlist added!");
+            }
+            savePlaylists(list);
+            cancelPmEdit();
+            renderPmList();
+        }
+
+        function deletePmPlaylist(index) {
+            const list = getPlaylists();
+            if (list[index].id === "default") { showToast("⚠️ Cannot delete default playlist!"); return; }
+            if (!confirm("Delete this playlist?")) return;
+            list.splice(index, 1);
+            savePlaylists(list);
+            renderPmList();
+            showToast("🗑️ Playlist deleted!");
+        }
+
+
+        // ===== SPORT ICONS =====
+        const sportIcons = {
+            'Cricket': '🏏',
+            'Football': '⚽',
+            'Basketball': '🏀',
+            'Baseball': '⚾',
+            'Tennis': '🎾',
+            'Hockey': '🏒',
+            'MMA': '🥊',
+            'Boxing': '🥊',
+            'AM.Football': '🏈',
+            'NFL': '🏈',
+            'NBA': '🏀',
+            'NHL': '🏒',
+            'MLB': '⚾',
+            'All': '🏆',
+        };
+
+        function getSportIcon(cat) {
+            return sportIcons[cat] || '🎯';
+        }
+
+        // ===== ENCRYPT/DECRYPT =====
+        function encrypt(text) {
+            let result = "";
+            for (let i = 0; i < text.length; i++) {
+                result += String.fromCharCode(text.charCodeAt(i) ^ SECRET_KEY.charCodeAt(i % SECRET_KEY.length));
+            }
+            return btoa(result);
+        }
+
+        function decrypt(data) {
+            try {
+                let text = atob(data);
+                let result = "";
+                for (let i = 0; i < text.length; i++) {
+                    result += String.fromCharCode(text.charCodeAt(i) ^ SECRET_KEY.charCodeAt(i % SECRET_KEY.length));
+                }
+                return result;
+            } catch (e) { return ""; }
+        }
+
+        function getApiDate(dateStr) {
+            if (!dateStr) return new Date(0);
+            return new Date(dateStr.replace(/\//g, '-').replace(' ', 'T').replace(' +0600', '+06:00').replace(' +0000', '+00:00'));
+        }
+
+        // ===== FETCH =====
+        async function fetchMatches() {
+            try {
+                const res = await fetch(API_URL, { headers: { "X-API-Key": SECRET_KEY } });
+                const encrypted = await res.text();
+                if (!encrypted || encrypted === "Unauthorized") return;
+                const decryptedData = decrypt(encrypted);
+                if (!decryptedData) return;
+                const data = JSON.parse(decryptedData);
+                matches = data.events || [];
+                document.getElementById('global-notice').value = data.notice || "";
+                renderMatches();
+            } catch (e) {
+                console.error("Failed to load matches", e);
+            }
+        }
+
+        async function saveToApi() {
+            const payload = {
+                notice: document.getElementById('global-notice').value,
+                events: matches
+            };
+            const encrypted = encrypt(JSON.stringify(payload));
+            const res = await fetch(API_URL, {
+                method: 'POST',
+                headers: { 'Content-Type': 'text/plain', "X-API-Key": SECRET_KEY },
+                body: encrypted
+            });
+            if (res.ok) {
+                showToast("✅ Published Successfully!");
+                fetchMatches();
+            } else {
+                alert("Error saving API");
+            }
+        }
+
+        // ===== COUNTDOWN =====
+        function formatCountdown(ms) {
+            if (ms <= 0) return null;
+            const totalSecs = Math.floor(ms / 1000);
+            const days = Math.floor(totalSecs / 86400);
+            const hours = Math.floor((totalSecs % 86400) / 3600);
+            const mins = Math.floor((totalSecs % 3600) / 60);
+            const secs = totalSecs % 60;
+            if (days > 0) return `${days}d ${String(hours).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m`;
+            return `${String(hours).padStart(2,'0')}:${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
+        }
+
+        function startCountdown(elementId, targetDate) {
+            if (countdownIntervals[elementId]) clearInterval(countdownIntervals[elementId]);
+            function tick() {
+                const el = document.getElementById(elementId);
+                if (!el) { clearInterval(countdownIntervals[elementId]); return; }
+                const diff = targetDate - new Date();
+                const txt = formatCountdown(diff);
+                if (txt) {
+                    el.textContent = txt;
+                } else {
+                    el.textContent = '00:00:00';
+                    clearInterval(countdownIntervals[elementId]);
+                }
+            }
+            tick();
+            countdownIntervals[elementId] = setInterval(tick, 1000);
+        }
+
+        // ===== RENDER CATEGORY TABS =====
+        function renderTabs(data) {
+            // Gather categories
+            const catMap = {};
+            data.forEach(m => {
+                const c = m.cat || 'Other';
+                catMap[c] = (catMap[c] || 0) + 1;
+            });
+
+            const tabsEl = document.getElementById('sports-tabs');
+            tabsEl.innerHTML = '';
+
+            // "All" tab
+            const allTab = document.createElement('div');
+            allTab.className = 'sports-tab' + (activeTab === 'All' ? ' active' : '');
+            allTab.onclick = () => { activeTab = 'All'; renderMatches(); };
+            allTab.innerHTML = `
+                <span class="tab-icon">🏆</span>
+                <span class="tab-label">All</span>
+                <span class="tab-count">${data.length}</span>
+            `;
+            tabsEl.appendChild(allTab);
+
+            // Category tabs
+            Object.entries(catMap).sort((a, b) => b[1] - a[1]).forEach(([cat, count]) => {
+                const tab = document.createElement('div');
+                tab.className = 'sports-tab' + (activeTab === cat ? ' active' : '');
+                tab.onclick = () => { activeTab = cat; renderMatches(); };
+                tab.innerHTML = `
+                    <span class="tab-icon">${getSportIcon(cat)}</span>
+                    <span class="tab-label">${cat}</span>
+                    <span class="tab-count">${count}</span>
+                `;
+                tabsEl.appendChild(tab);
+            });
+        }
+
+        // ===== RENDER MATCHES =====
+        function renderMatches(filtered = null) {
+            // Clear old countdowns
+            Object.values(countdownIntervals).forEach(id => clearInterval(id));
+            countdownIntervals = {};
+
+            const list = document.getElementById('match-list');
+            const now = new Date();
+
+            document.getElementById('match-count').innerText = matches.length;
+
+            // Determine data source
+            let dataToRender = filtered || matches;
+
+            // Render tabs
+            renderTabs(filtered || matches);
+
+            // Filter by active tab
+            if (activeTab !== 'All') {
+                dataToRender = dataToRender.filter(m => m.cat === activeTab);
+            }
+
+            // Sort by start time (soonest first)
+            dataToRender = [...dataToRender].sort((a, b) => {
+                const timeA = getApiDate(a.eventInfo?.startTime);
+                const timeB = getApiDate(b.eventInfo?.startTime);
+                // Live matches first, then upcoming soonest first, then ended
+                const nowMs = now.getTime();
+                const endA = getApiDate(a.eventInfo?.endTime);
+                const endB = getApiDate(b.eventInfo?.endTime);
+                const isLiveA = nowMs >= timeA && nowMs <= endA;
+                const isLiveB = nowMs >= timeB && nowMs <= endB;
+                const isEndedA = nowMs > endA;
+                const isEndedB = nowMs > endB;
+                if (isLiveA && !isLiveB) return -1;
+                if (!isLiveA && isLiveB) return 1;
+                if (!isEndedA && isEndedB) return -1;
+                if (isEndedA && !isEndedB) return 1;
+                return timeA - timeB;
+            });
+
+            list.innerHTML = '';
+
+            if (dataToRender.length === 0) {
+                list.innerHTML = `<div class="empty-state"><span class="empty-state-icon">🏟️</span><div>No matches in this category</div></div>`;
+                return;
+            }
+
+            dataToRender.forEach(m => {
+                let statusLabel = "Scheduled";
+                let statusClass = "status-scheduled";
+                let friendlyTime = "";
+                let startTime, endTime;
+
+                try {
+                    startTime = getApiDate(m.eventInfo.startTime);
+                    endTime = getApiDate(m.eventInfo.endTime);
+                    friendlyTime = startTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                    if (now >= startTime && now <= endTime) {
+                        statusLabel = "Live";
+                        statusClass = "status-live";
+                    } else if (now > endTime) {
+                        statusLabel = "Ended";
+                        statusClass = "status-ended";
+                    }
+                } catch (e) {}
+
+                const isLive = statusClass === 'status-live';
+                const isEnded = statusClass === 'status-ended';
+                const isHot = m.is_hot === "1" || m.is_hot === 1;
+                const countdownId = `cd-${m.id}`;
+
+                let countdownDisplay = '';
+                let countdownTimerClass = 'countdown-timer';
+                if (isLive) {
+                    countdownDisplay = 'LIVE NOW';
+                    countdownTimerClass += ' live-timer';
+                } else if (isEnded) {
+                    countdownDisplay = 'ENDED';
+                    countdownTimerClass += ' ended-timer';
+                } else {
+                    countdownDisplay = '...';
+                }
+
+                const card = document.createElement('div');
+                card.className = 'match-card';
+                card.innerHTML = `
+                    ${isHot ? `<div class="hot-badge">🔥 HOT</div>` : ''}
+                    <div class="match-card-top">
+                        <span class="match-category-badge">${getSportIcon(m.cat)} ${m.cat}</span>
+                        <span class="match-status ${statusClass}">${statusLabel}</span>
+                    </div>
+                    <div class="match-teams-section">
+                        <div class="team-side">
+                            <img class="team-flag" src="${m.eventInfo.teamAFlag}" alt="" onerror="this.style.display='none'">
+                            <span class="team-name">${m.eventInfo.teamA}</span>
+                        </div>
+                        <div class="vs-badge">VS</div>
+                        <div class="team-side away">
+                            <img class="team-flag" src="${m.eventInfo.teamBFlag}" alt="" onerror="this.style.display='none'">
+                            <span class="team-name">${m.eventInfo.teamB}</span>
+                        </div>
+                    </div>
+                    <div class="match-event-name">${m.eventInfo.eventName}</div>
+                    <div class="match-countdown-bar">
+                        <div>
+                            <div class="countdown-label">${isLive ? '⏱ In Progress' : isEnded ? '🏁 Match Over' : '⏳ Starts In'}</div>
+                            <div class="${countdownTimerClass}" id="${countdownId}">${countdownDisplay}</div>
+                        </div>
+                        <div style="display:flex; flex-direction:column; align-items:flex-end; gap:0.3rem;">
+                            <span style="font-size:0.7rem; color:var(--text-muted);">⏰ ${friendlyTime} BST</span>
+                            <span class="signals-badge">📺 ${m.channels_data.length} Signals</span>
+                        </div>
+                    </div>
+                    <div class="match-card-actions">
+                        <button class="btn secondary" onclick="editMatch('${m.id}')">✏️ Edit</button>
+                        <button class="btn danger" onclick="deleteMatch('${m.id}')">🗑️ Delete</button>
+                    </div>
+                `;
+                list.appendChild(card);
+
+                // Start countdown if scheduled
+                if (!isLive && !isEnded && startTime) {
+                    startCountdown(countdownId, startTime);
+                }
+            });
+        }
+
+        // ===== MODAL =====
+        function openModal() {
+            document.getElementById('match-form').reset();
+            document.getElementById('channels-container').innerHTML = '';
+            document.getElementById('modal-title-text').innerText = "Create New Match";
+            editingId = null;
+            const now = new Date();
+            const tzoffset = now.getTimezoneOffset() * 60000;
+            const localISOTime = (new Date(Date.now() - tzoffset)).toISOString().slice(0, 16);
+            const end = new Date(now.getTime() + 3 * 60 * 60 * 1000);
+            const endLocalISOTime = (new Date(end.getTime() - tzoffset)).toISOString().slice(0, 16);
+            document.getElementById('m_startTime').value = localISOTime;
+            document.getElementById('m_endTime').value = endLocalISOTime;
+            document.getElementById('modal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('modal').classList.remove('active');
+        }
+
+        function addChannelField(data = null) {
+            const container = document.getElementById('channels-container');
+            const id = Date.now() + Math.random();
+            const apiVal = data ? data.api : "";
+            const div = document.createElement('div');
+            div.className = 'channel-card';
+            div.id = `channel-${id}`;
+            div.innerHTML = `
+                <button type="button" class="remove-channel" onclick="document.getElementById('channel-${id}').remove()">×</button>
+                <div class="form-grid" style="margin-bottom:0;">
+                    <div class="form-group"><label>Title</label><input type="text" class="c-title" value="${data ? data.title : ''}" required></div>
+                    <div class="form-group"><label>Type</label><select class="c-type">
+                        <option value="0" ${data && data.type == "0" ? 'selected' : ''}>M3U8</option>
+                        <option value="1" ${data && data.type == "1" ? 'selected' : ''}>DASH</option>
+                        <option value="2" ${data && data.type == "2" ? 'selected' : ''}>Embed</option>
+                    </select></div>
+                    <div class="form-group full"><label>Link</label><input type="url" class="c-link" value="${data ? data.link : ''}" required></div>
+                    <div class="form-group full"><label>DRM Info / Headers (Optional)</label><input type="text" class="c-api" placeholder="e.g. Clearkey format: kid:key OR custom API headers" value="${apiVal}"></div>
+                </div>
+            `;
+            container.appendChild(div);
+        }
+
+        document.getElementById('match-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            const channels = [];
+            document.querySelectorAll('.channel-card').forEach(card => {
+                channels.push({
+                    title: card.querySelector('.c-title').value,
+                    type: card.querySelector('.c-type').value,
+                    link: card.querySelector('.c-link').value,
+                    api: card.querySelector('.c-api').value
+                });
+            });
+
+            const rawStartTime = document.getElementById('m_startTime').value;
+            const rawEndTime = document.getElementById('m_endTime').value;
+            const teamA = document.getElementById('m_teamA').value;
+            const teamB = document.getElementById('m_teamB').value;
+
+            let finalCat = document.getElementById('m_cat').value;
+            if (finalCat === "CUSTOM") {
+                finalCat = document.getElementById('m_cat_custom').value || "Sports";
+            }
+
+            const newMatch = {
+                id: editingId || String(Date.now()),
+                title: teamA + " vs " + teamB,
+                image: document.getElementById('m_eventLogo').value || "o",
+                cat: finalCat,
+                is_hot: document.getElementById('m_isHot').value,
+                channels_data: channels,
+                eventInfo: {
+                    eventName: document.getElementById('m_eventName').value,
+                    eventLogo: document.getElementById('m_eventLogo').value,
+                    teamA: teamA,
+                    teamAFlag: document.getElementById('m_teamAFlag').value,
+                    teamB: teamB,
+                    teamBFlag: document.getElementById('m_teamBFlag').value,
+                    startTime: rawStartTime.replace('T', ' ').replace(/-/g, '/') + ":00 +0600",
+                    endTime: rawEndTime.replace('T', ' ').replace(/-/g, '/') + ":00 +0600"
+                }
+            };
+
+            if (editingId) {
+                const index = matches.findIndex(m => m.id === editingId);
+                matches[index] = newMatch;
+            } else {
+                matches.unshift(newMatch);
+            }
+
+            closeModal();
+            renderMatches();
+            showToast("Saved Locally!");
+        });
+
+        function editMatch(id) {
+            const m = matches.find(x => x.id === id);
+            editingId = m.id;
+
+            const catSelect = document.getElementById('m_cat');
+            const customInput = document.getElementById('m_cat_custom');
+            const customGroup = document.getElementById('custom-cat-group');
+
+            let found = false;
+            for (let i = 0; i < catSelect.options.length; i++) {
+                if (catSelect.options[i].value === m.cat) {
+                    catSelect.selectedIndex = i;
+                    found = true;
+                    break;
+                }
+            }
+
+            if (!found) {
+                catSelect.value = "CUSTOM";
+                customInput.value = m.cat;
+                customGroup.style.display = 'flex';
+            } else {
+                customGroup.style.display = 'none';
+            }
+
+            document.getElementById('m_eventName').value = m.eventInfo.eventName;
+            document.getElementById('m_eventLogo').value = m.image !== "o" ? m.image : "";
+            document.getElementById('m_teamA').value = m.eventInfo.teamA;
+            document.getElementById('m_teamB').value = m.eventInfo.teamB;
+            document.getElementById('m_teamAFlag').value = m.eventInfo.teamAFlag;
+            document.getElementById('m_teamBFlag').value = m.eventInfo.teamBFlag;
+
+            const startStr = m.eventInfo.startTime.split(' ')[0].replace(/\//g, '-') + 'T' + m.eventInfo.startTime.split(' ')[1].slice(0, 5);
+            const endStr = m.eventInfo.endTime.split(' ')[0].replace(/\//g, '-') + 'T' + m.eventInfo.endTime.split(' ')[1].slice(0, 5);
+
+            document.getElementById('m_startTime').value = startStr;
+            document.getElementById('m_endTime').value = endStr;
+
+            const container = document.getElementById('channels-container');
+            container.innerHTML = '';
+            m.channels_data.forEach(c => addChannelField(c));
+            document.getElementById('modal').classList.add('active');
+            updatePreview('A');
+            updatePreview('B');
+        }
+
+        function deleteMatch(id) {
+            if (confirm("Delete this match?")) {
+                matches = matches.filter(m => m.id !== id);
+                renderMatches();
+            }
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function filterMatches() {
+            const q = document.getElementById('match-search').value.toLowerCase();
+            const filtered = matches.filter(m => m.title.toLowerCase().includes(q));
+            renderMatches(filtered);
+        }
+
+        function updatePreview(type) {
+            const url = document.getElementById('m_team' + type + 'Flag').value;
+            const img = document.getElementById('img' + type);
+            if (url) { img.src = url; img.style.display = 'block'; }
+            else img.style.display = 'none';
+        }
+
+        function toggleCustomCat() {
+            const val = document.getElementById('m_cat').value;
+            const group = document.getElementById('custom-cat-group');
+            group.style.display = (val === 'CUSTOM') ? 'flex' : 'none';
+        }
+
+        // ===== M3U =====
+        async function openM3UModal() {
+            document.getElementById('m3u-modal').classList.add('active');
+            if (m3uChannels.length === 0) {
+                await fetchM3U();
+            }
+        }
+
+        function closeM3UModal() {
+            document.getElementById('m3u-modal').classList.remove('active');
+        }
+
+        let currentPlaylists = [];
+        let isJsonSource = false;
+
+        async function fetchM3U() {
+            const loader = document.getElementById('m3u-loader');
+            loader.classList.add('active');
+            document.getElementById('m3u-list').innerHTML = '';
+            document.getElementById('m3u-search-container').style.display = 'none';
+            document.getElementById('m3u-back-btn').style.display = 'none';
+            document.getElementById('m3u-modal-title').innerText = "Loading Playlists...";
+            m3uChannels = [];
+
+            // Load all playlists from localStorage (or default)
+            const savedPlaylists = getPlaylists();
+
+            // Check if the first (default) entry is a JSON source
+            const firstUrl = savedPlaylists[0]?.url || defaultM3uUrl;
+            try {
+                const response = await fetch(firstUrl);
+                const rawText = await response.text();
+                let jsonData = null;
+                try { jsonData = JSON.parse(rawText.trim()); } catch(e) {}
+
+                if (jsonData && jsonData.m3u_playlists) {
+                    // Default is a JSON source: combine its entries + additional playlists
+                    const fromJson = jsonData.m3u_playlists.map(u => ({ name: u.split('/').pop().split('?')[0] || 'Playlist', url: u }));
+                    const extras = savedPlaylists.filter(p => p.id !== 'default');
+                    currentPlaylists = [...fromJson, ...extras];
+                    isJsonSource = true;
+                } else {
+                    // Not JSON — treat all savedPlaylists as direct M3U URLs
+                    currentPlaylists = savedPlaylists;
+                    isJsonSource = false;
+                }
+
+                if (currentPlaylists.length > 0) {
+                    renderPlaylistList(currentPlaylists);
+                } else {
+                    document.getElementById('m3u-list').innerHTML = `<div style="color:#6b7a99; padding:2rem; text-align:center; grid-column:1/-1;">No playlists found. Add playlists via "Manage Playlists".</div>`;
+                }
+            } catch (error) {
+                // Fallback: just show all saved playlists directly
+                currentPlaylists = savedPlaylists;
+                isJsonSource = false;
+                if (currentPlaylists.length > 0) {
+                    renderPlaylistList(currentPlaylists);
+                } else {
+                    document.getElementById('m3u-list').innerHTML = `<div style="color:#ef4444; padding:2rem; text-align:center; grid-column:1/-1;">Error loading playlists: ${error.message}</div>`;
+                }
+            } finally {
+                loader.classList.remove('active');
+            }
+        }
+
+        function renderPlaylistList(playlists) {
+            const list = document.getElementById('m3u-list');
+            list.innerHTML = '';
+            document.getElementById('m3u-modal-title').innerText = "Select a Playlist";
+            document.getElementById('m3u-search-container').style.display = 'none';
+            document.getElementById('m3u-back-btn').style.display = 'none';
+
+            playlists.forEach((p, index) => {
+                // Support both {name, url} objects and plain URL strings
+                const url = typeof p === 'string' ? p : p.url;
+                const name = typeof p === 'string' ? (p.split('/').pop().split('?')[0] || `Playlist ${index + 1}`) : p.name;
+                const item = document.createElement('div');
+                item.className = 'm3u-item';
+                item.onclick = () => loadPlaylistChannels(url);
+                item.innerHTML = `
+                    <div style="background:rgba(229,25,58,0.1); width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:8px; font-size:0.7rem; font-weight:700; color:var(--primary); letter-spacing:1px;">M3U</div>
+                    <div class="m3u-item-info">
+                        <div class="m3u-item-name">${name}</div>
+                        <div class="m3u-item-group">${url.length > 55 ? url.substring(0, 55) + '...' : url}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        async function loadPlaylistChannels(url) {
+            const loader = document.getElementById('m3u-loader');
+            loader.classList.add('active');
+            document.getElementById('m3u-list').innerHTML = '';
+            const fileName = url.split('/').pop().split('?')[0] || "Channels";
+
+            try {
+                const r = await fetch(url);
+                const t = await r.text();
+                m3uChannels = parseM3U(t, fileName);
+                document.getElementById('m3u-modal-title').innerText = `Channels from ${fileName}`;
+                document.getElementById('m3u-search-container').style.display = 'block';
+                document.getElementById('m3u-back-btn').style.display = 'block';
+                renderM3U(m3uChannels);
+            } catch (e) {
+                alert("Failed to load playlist channels");
+            } finally {
+                loader.classList.remove('active');
+            }
+        }
+
+        function backToPlaylists() {
+            if (isJsonSource) {
+                renderPlaylistList(currentPlaylists);
+            } else {
+                closeM3UModal();
+            }
+        }
+
+        function parseM3U(data, sourceName = ".m3u") {
+            const lines = data.split('\n');
+            const channels = [];
+            let currentChannel = null;
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i].trim();
+                if (line.startsWith('#EXTINF:')) {
+                    const info = line.split('#EXTINF:')[1];
+                    const name = info.split(',')[1] || "Unknown Channel";
+                    const logoMatch = info.match(/tvg-logo="([^"]+)"/);
+                    const groupMatch = info.match(/group-title="([^"]+)"/);
+                    currentChannel = {
+                        name: name.trim(),
+                        logo: logoMatch ? logoMatch[1] : "https://cdn-icons-png.flaticon.com/512/5806/5806443.png",
+                        group: groupMatch ? groupMatch[1] : "General",
+                        url: "",
+                        headers: "",
+                        source: sourceName
+                    };
+                } else if (line.startsWith('#EXTVLCOPT:')) {
+                    if (currentChannel) {
+                        const opt = line.split('#EXTVLCOPT:')[1];
+                        if (opt.startsWith('http-user-agent=')) {
+                            currentChannel.headers += `User-Agent: ${opt.split('=')[1]}; `;
+                        } else if (opt.startsWith('http-referrer=')) {
+                            currentChannel.headers += `Referer: ${opt.split('=')[1]}; `;
+                        }
+                    }
+                } else if (line.startsWith('http')) {
+                    if (currentChannel) {
+                        currentChannel.url = line;
+                        channels.push(currentChannel);
+                        currentChannel = null;
+                    }
+                }
+            }
+            return channels;
+        }
+
+        function renderM3U(channels) {
+            const list = document.getElementById('m3u-list');
+            list.innerHTML = '';
+            channels.forEach((ch) => {
+                const item = document.createElement('div');
+                item.className = 'm3u-item';
+                item.onclick = () => selectM3UChannel(ch);
+                item.innerHTML = `
+                    <img src="${ch.logo}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5806/5806443.png'">
+                    <div class="m3u-item-info">
+                        <div class="m3u-item-name">${ch.name}</div>
+                        <div class="m3u-item-group">${ch.group}</div>
+                        <div class="m3u-item-url" title="${ch.url}">${ch.source}</div>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function filterM3U() {
+            const query = document.getElementById('m3u-search-input').value.toLowerCase();
+            const filtered = m3uChannels.filter(ch =>
+                ch.name.toLowerCase().includes(query) ||
+                ch.group.toLowerCase().includes(query)
+            );
+            renderM3U(filtered);
+        }
+
+        function selectM3UChannel(ch) {
+            addChannelField({
+                title: ch.name,
+                type: "0",
+                link: ch.url,
+                api: ch.headers
+            });
+            closeM3UModal();
+            showToast("Channel Added!");
+        }
+
+        fetchMatches();
+        setInterval(renderMatches, 30000);
+    </script>
+</body>
+
+</html>
